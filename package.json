@@ -1,0 +1,31 @@
+{
+  "name": "z13-game-agents",
+  "version": "2.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Repeatable local game playtests with engine, screen and hybrid modes.",
+  "author": "Johnny Venables (Z13 Labs)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Johnny-Z13/z13-game-agents-core.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Johnny-Z13/z13-game-agents-core/issues"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "setup": "playwright install chromium",
+    "doctor": "node src/doctor.js",
+    "demo": "node src/drill.js",
+    "screen": "node src/screen.js",
+    "reports": "node src/list.js"
+  },
+  "dependencies": {
+    "playwright": "1.60.0",
+    "pngjs": "7.0.0"
+  }
+}

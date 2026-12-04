@@ -1,0 +1,4 @@
+interface:
+  display_name: "Z13 Game Agents"
+  short_description: "Run local game playtests and inspect timing"
+  default_prompt: "Use $z13-game-agents to run a bounded local timing check and explain the results."

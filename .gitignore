@@ -1,0 +1,8 @@
+node_modules/
+runs
+.local/
+.env*
+.DS_Store
+my-test.json
+installation.json
+/Z13-Game-Agents/

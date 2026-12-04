@@ -1,0 +1,23 @@
+{
+  "game": "reaction-drill",
+  "entry": "index.html?window=1500",
+  "width": 640,
+  "height": 360,
+  "seconds": 4,
+  "delayMs": 250,
+  "cooldownMs": 200,
+  "action": "click",
+  "cue": {
+    "color": "#ffcc42",
+    "minPixels": 300
+  },
+  "success": {
+    "color": "#52e3ad",
+    "minPixels": 3
+  },
+  "failure": {
+    "color": "#ff706e",
+    "minPixels": 3
+  },
+  "telemetryId": "result"
+}

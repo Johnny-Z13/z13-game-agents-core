@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<title>Z13 · Reaction drill</title>
+<style>
+body { margin: 0; font: 18px system-ui; background:#141c2a; color:#f6f6f2 }
+main { position:relative; width:640px; height:360px; overflow:hidden; background:linear-gradient(140deg,#223247,#151a26) }
+h1,p { margin:22px 32px 0 } p { margin-top:6px }
+button { position:absolute; width:60px; height:60px; border:0; border-radius:50%; background:#ffcc42 }
+footer { position:absolute; left:32px; bottom:24px }
+.hit { color:#52e3ad } .miss { color:#ff706e }
+</style>
+<main><h1>Reaction drill</h1><p>Click the yellow circle or press Space.</p>
+<button aria-label="Target"></button><footer></footer></main>
+<output id="result" hidden></output>
+<script type="module">
+import { score, target } from './rules.js';
+const query = new URLSearchParams(location.search);
+const windowMs = Number(query.get('window') || 600);
+const point = target(Number(query.get('round')));
+const button = document.querySelector('button');
+const footer = document.querySelector('footer');
+button.style.left = point.x - 30 + 'px';
+button.style.top = point.y - 30 + 'px';
+footer.textContent = windowMs + ' ms window';
+let done = false;
+const start = performance.now();
+function finish(aim) {
+  if (done) return;
+  done = true;
+  const elapsedMs = performance.now() - start;
+  const outcome = score(windowMs, elapsedMs, aim);
+  button.hidden = true;
+  footer.className = outcome;
+  footer.textContent = (outcome === 'hit' ? 'Hit' : 'Miss') + '   /   ' + windowMs + ' ms window';
+  document.querySelector('#result').textContent = JSON.stringify({ outcome, elapsedMs, windowMs });
+}
+button.onclick = () => finish(true);
+onkeydown = e => { if (e.code === 'Space') finish(true); };
+setTimeout(() => finish(false), windowMs);
+</script></html>
